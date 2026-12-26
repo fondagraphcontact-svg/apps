@@ -32,7 +32,7 @@ def charger(url):
 
 # ---------- fil ----------
 # (expression sur le titre anglais, type, titre français, titre anglais)
-NOM = r"^[A-ZÀ-Ž][\w.'’-]+( [A-ZÀ-Ž][\w.'’-]*){1,3}(, [A-ZÀ-Ž][\w.'’ -]+)?: "
+NOM = r"^(?!Bank of|Federal|Statistical)[A-ZÀ-Ž][\w.'’-]+( [A-ZÀ-Ž][\w.'’-]*){1,3}(, [A-ZÀ-Ž][\w.'’ -]+)?: "
 REGLES = [
     (NOM, 'central_bank_speech', 'Prise de parole', 'Central bank remarks'),
     (r'interview|speech|remarks|statement by (governor|chair)|\bIMFC statement|lecture|keynote', 'central_bank_speech', 'Prise de parole', 'Central bank remarks'),
@@ -177,6 +177,9 @@ def fil(maintenant, avant):
                       'date': d.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
                       **({'a_verifier': 'Date issue du calendrier officiel ; ouvrez la source pour confirmer la publication.'} if b.get('cal') else {}),
                       **textes(t, s['nom'], s['nom_en'], list(s['marches']), max(s['marches'].values()), False, maintenant - d > timedelta(hours=24))})
+        if b.get('cal'):
+            items[-1]['explication_simple'] += ' Date tirée du calendrier officiel : ouvrez la source pour lire les résultats.'
+            items[-1]['explication_simple_en'] += ' Date taken from the official calendar: open the source to read the results.'
         if len(items) >= NB_MAX:
             break
     return items, gardes, ok, ko
