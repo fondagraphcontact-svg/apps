@@ -1,0 +1,25 @@
+name: Données FondaGraph
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/**', '.github/workflows/donnees.yml']
+permissions:
+  contents: write
+concurrency: donnees
+jobs:
+  donnees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build.py
+      - run: |
+          curl -sL -m 30 -A 'FondaGraph/1.0' https://apps.bea.gov/API/signup/release_dates.json | head -c 1500 || true
+      - run: |
+          git config user.name 'FondaGraph données'
+          git config user.email 'fondagraph.contact@gmail.com'
+          git add -A fondagraph scripts
+          git diff --cached --quiet || git commit -m 'Données du jour'
+          git pull --rebase -q origin main && git push -q origin HEAD:main

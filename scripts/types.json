@@ -1,0 +1,93 @@
+{
+ "eia_oil_stocks": {
+  "base": 45,
+  "quoi": "les stocks de pétrole américains",
+  "effet": "Les stocks reflètent l'équilibre offre/demande de pétrole.",
+  "what": "US oil inventories",
+  "effect": "Inventories reflect the balance between oil supply and demand."
+ },
+ "rate_decision": {
+  "base": 95,
+  "quoi": "une décision de taux directeur",
+  "effet": "Le niveau des taux influence le coût du crédit, les devises, les actions et l'or.",
+  "what": "an interest rate decision",
+  "effect": "The level of interest rates influences the cost of credit, currencies, equities and gold."
+ },
+ "gdp": {
+  "base": 78,
+  "quoi": "un indicateur de croissance (PIB)",
+  "effet": "La croissance reflète la santé de l'économie.",
+  "what": "a growth indicator (GDP)",
+  "effect": "Growth reflects the health of the economy."
+ },
+ "other": {
+  "base": 20,
+  "quoi": "une publication officielle",
+  "effet": "Publication de contexte, a priori peu décisive à elle seule.",
+  "what": "an official release",
+  "effect": "Background release, unlikely to be decisive on its own."
+ },
+ "unemployment": {
+  "base": 72,
+  "quoi": "un indicateur de chômage",
+  "effet": "Le marché du travail pèse sur la consommation et sur les décisions de taux.",
+  "what": "an unemployment indicator",
+  "effect": "The labour market affects consumer spending and interest rate decisions."
+ },
+ "cpi": {
+  "base": 92,
+  "quoi": "un indicateur d'inflation",
+  "effet": "L'inflation guide les décisions des banques centrales.",
+  "what": "an inflation indicator",
+  "effect": "Inflation guides central bank decisions."
+ },
+ "nfp": {
+  "base": 95,
+  "quoi": "le rapport sur l'emploi américain (NFP)",
+  "effet": "Cette publication peut modifier les attentes des investisseurs sur l'économie, les taux ou les devises.",
+  "what": "the US employment report (NFP)",
+  "effect": "This release may change investors' expectations about the economy, interest rates or currencies."
+ },
+ "retail_sales": {
+  "base": 72,
+  "quoi": "les ventes au détail",
+  "effet": "La consommation est un moteur majeur de l'économie.",
+  "what": "retail sales",
+  "effect": "Consumer spending is a major driver of the economy."
+ },
+ "industrial_production": {
+  "base": 48,
+  "quoi": "la production industrielle",
+  "effet": "Cette publication peut modifier les attentes des investisseurs sur l'économie, les taux ou les devises.",
+  "what": "industrial production",
+  "effect": "This release may change investors' expectations about the economy, interest rates or currencies."
+ },
+ "minutes": {
+  "base": 60,
+  "quoi": "le compte rendu d'une réunion de banque centrale",
+  "effet": "Les comptes rendus détaillent les débats internes et peuvent nuancer les attentes sur les taux.",
+  "what": "the minutes of a central bank meeting",
+  "effect": "Minutes detail internal debates and may refine expectations about interest rates."
+ },
+ "consumer_confidence": {
+  "base": 50,
+  "quoi": "un indicateur de confiance",
+  "effet": "Cette publication peut modifier les attentes des investisseurs sur l'économie, les taux ou les devises.",
+  "what": "a confidence indicator",
+  "effect": "This release may change investors' expectations about the economy, interest rates or currencies."
+ },
+ "pmi": {
+  "base": 74,
+  "quoi": "un indice PMI (activité des entreprises)",
+  "effet": "Les PMI donnent une indication rapide de l'activité des entreprises.",
+  "what": "a PMI (business activity) index",
+  "effect": "PMIs give a quick indication of business activity."
+ },
+ "central_bank_speech": {
+  "base": 75,
+  "quoi": "une prise de parole d'une banque centrale",
+  "effet": "Le ton des banquiers centraux peut modifier les attentes sur les taux.",
+  "what": "remarks by a central bank official",
+  "effect": "The tone of central bankers may change expectations about interest rates."
+ }
+}

@@ -1,0 +1,117 @@
+[
+ {
+  "id": "bce_presse",
+  "nom": "BCE – communiqués de presse",
+  "pays": "EU",
+  "url": "https://www.ecb.europa.eu/rss/press.xml",
+  "marches": {
+   "EUR": 1,
+   "Indices Europe": 0.8,
+   "Obligations": 0.7,
+   "Or": 0.5
+  },
+  "type": "central_bank",
+  "nom_en": "ECB – press releases"
+ },
+ {
+  "id": "fed_presse",
+  "nom": "Fed – communiqués de presse",
+  "pays": "US",
+  "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+  "marches": {
+   "USD": 1,
+   "Indices US": 0.9,
+   "Or": 0.8,
+   "Crypto": 0.7,
+   "EUR/USD": 0.9
+  },
+  "type": "central_bank",
+  "nom_en": "Fed – press releases"
+ },
+ {
+  "id": "fed_politique_monetaire",
+  "nom": "Fed – politique monétaire",
+  "pays": "US",
+  "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+  "marches": {
+   "USD": 1,
+   "Indices US": 0.9,
+   "Or": 0.8,
+   "Crypto": 0.7,
+   "EUR/USD": 0.9
+  },
+  "type": "central_bank",
+  "nom_en": "Fed – monetary policy"
+ },
+ {
+  "id": "boe_news",
+  "nom": "Bank of England – actualités",
+  "pays": "UK",
+  "url": "https://www.bankofengland.co.uk/rss/news",
+  "marches": {
+   "GBP": 1,
+   "Indices Europe": 0.5
+  },
+  "type": "central_bank",
+  "nom_en": "Bank of England – news"
+ },
+ {
+  "id": "eurostat_maj",
+  "nom": "Eurostat – mises à jour de données",
+  "pays": "EU",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss",
+  "marches": {
+   "EUR": 0.6
+  },
+  "type": "stats",
+  "nom_en": "Eurostat – data updates"
+ },
+ {
+  "id": "census_indic",
+  "nom": "US Census – indicateurs économiques",
+  "pays": "US",
+  "url": "https://www.census.gov/economic-indicators/indicator.xml",
+  "marches": {
+   "USD": 0.6,
+   "Indices US": 0.5
+  },
+  "type": "stats",
+  "nom_en": "US Census – economic indicators"
+ },
+ {
+  "id": "bea_news",
+  "nom": "BEA – communiqués",
+  "pays": "US",
+  "url": "https://www.bea.gov/rss/rss.xml",
+  "marches": {
+   "USD": 0.8,
+   "Indices US": 0.7
+  },
+  "type": "stats",
+  "nom_en": "BEA – news releases"
+ },
+ {
+  "id": "eia_energie",
+  "nom": "EIA – Today in Energy",
+  "pays": "US",
+  "url": "https://www.eia.gov/rss/todayinenergy.xml",
+  "marches": {
+   "Pétrole": 1,
+   "CAD": 0.5,
+   "Indices US": 0.3
+  },
+  "type": "energy",
+  "nom_en": "EIA – Today in Energy"
+ },
+ {
+  "id": "bls_latest",
+  "nom": "BLS – dernières publications",
+  "pays": "US",
+  "url": "https://www.bls.gov/feed/bls_latest.rss",
+  "marches": {
+   "USD": 1
+  },
+  "type": "stats",
+  "nom_en": "BLS – latest releases"
+ }
+]

@@ -1,0 +1,80 @@
+[
+ {
+  "date": "2026-12-30",
+  "heure": "14:00 (heure de New York)",
+  "titre": "Compte rendu de la réunion FOMC des 8-9 décembre 2026 (minutes Fed)",
+  "titre_en": "Minutes of the FOMC meeting of 8-9 December 2026 (Fed minutes)",
+  "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "type": "minutes",
+  "marche": [
+   "USD",
+   "Indices US",
+   "EUR/USD",
+   "Or",
+   "Crypto"
+  ],
+  "mult": 1.0,
+  "note": "Date lue sur le calendrier officiel (Fed) le 24/10/2026.",
+  "note_en": "Date read from the official calendar (Fed) on 24/10/2026."
+ },
+ {
+  "date": "2027-01-06",
+  "heure": "11:00 (heure de Luxembourg)",
+  "titre": "Inflation zone euro, estimation rapide (Eurostat) – décembre 2026",
+  "titre_en": "Euro area inflation, flash estimate (Eurostat) – December 2026",
+  "url": "https://ec.europa.eu/eurostat/news/release-calendar",
+  "type": "cpi",
+  "marche": [
+   "EUR",
+   "Indices Europe"
+  ],
+  "mult": 0.8,
+  "note": "Date lue sur le calendrier officiel (Eurostat) le 24/10/2026.",
+  "note_en": "Date read from the official calendar (Eurostat) on 24/10/2026."
+ },
+ {
+  "date": "2027-01-07",
+  "heure": "11:00 (heure de Luxembourg)",
+  "titre": "Chômage zone euro (Eurostat) – novembre 2026",
+  "titre_en": "Euro area unemployment (Eurostat) – November 2026",
+  "url": "https://ec.europa.eu/eurostat/news/release-calendar",
+  "type": "unemployment",
+  "marche": [
+   "EUR",
+   "Indices Europe"
+  ],
+  "mult": 0.8,
+  "note": "Date lue sur le calendrier officiel (Eurostat) le 24/10/2026.",
+  "note_en": "Date read from the official calendar (Eurostat) on 24/10/2026."
+ },
+ {
+  "date": "2027-01-29",
+  "heure": "11:00 (heure de Luxembourg)",
+  "titre": "PIB zone euro T4 2026, estimation flash préliminaire (Eurostat)",
+  "titre_en": "Euro area GDP Q4 2026, preliminary flash estimate (Eurostat)",
+  "url": "https://ec.europa.eu/eurostat/news/release-calendar",
+  "type": "gdp",
+  "marche": [
+   "EUR",
+   "Indices Europe"
+  ],
+  "mult": 0.8,
+  "note": "Date lue sur le calendrier officiel (Eurostat) le 24/10/2026.",
+  "note_en": "Date read from the official calendar (Eurostat) on 24/10/2026."
+ },
+ {
+  "date": "2027-02-02",
+  "heure": "11:00 (heure de Luxembourg)",
+  "titre": "Inflation zone euro, estimation rapide (Eurostat) – janvier 2027",
+  "titre_en": "Euro area inflation, flash estimate (Eurostat) – January 2027",
+  "url": "https://ec.europa.eu/eurostat/news/release-calendar",
+  "type": "cpi",
+  "marche": [
+   "EUR",
+   "Indices Europe"
+  ],
+  "mult": 0.8,
+  "note": "Date lue sur le calendrier officiel (Eurostat) le 24/10/2026.",
+  "note_en": "Date read from the official calendar (Eurostat) on 24/10/2026."
+ }
+]
