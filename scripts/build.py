@@ -188,6 +188,8 @@ def fil(maintenant, avant):
 # ---------- agenda ----------
 US = ['USD', 'Indices US', 'Or']
 FED = ['USD', 'Indices US', 'EUR/USD', 'Or', 'Crypto']
+EMETTEURS = {'www.federalreserve.gov': ('Fed', 'Fed'), 'www.ecb.europa.eu': ('BCE', 'ECB'), 'www.bankofengland.co.uk': ('Banque d’Angleterre', 'Bank of England'),
+             'www.boj.or.jp': ('Banque du Japon', 'Bank of Japan'), 'www.bls.gov': ('BLS', 'BLS'), 'www.bea.gov': ('BEA', 'BEA'), 'www.eia.gov': ('EIA', 'EIA'), 'ec.europa.eu': ('Eurostat', 'Eurostat')}
 BCE = ['EUR', 'EUR/USD', 'Indices Europe', 'Obligations']
 
 
@@ -263,10 +265,11 @@ def agenda(aujourd):
         vus.add((e['date'], e['titre_en']))
         hote = re.sub(r'https://([^/]+)/.*', r'\1', e['url'])
         h = e['heure']
+        nom, nom_en = EMETTEURS.get(hote, (hote, hote))
         items.append({'id': 'evt-' + hashlib.sha1((e['date'] + e['titre_en']).encode()).hexdigest()[:12], 'titre': e['titre'], 'titre_en': e['titre_en'], 'type': e['type'],
-                      'source': hote, 'source_en': hote, 'url': e['url'], 'date': e['date'], 'heure': h,
+                      'source': nom, 'source_en': nom_en, 'url': e['url'], 'date': e['date'], 'heure': h,
                       'heure_en': h and h.replace('heure de New York', 'New York time').replace('heure de Luxembourg', 'Luxembourg time').replace('heure de Paris', 'Paris time').replace('heure de Londres', 'London time'),
-                      'date_confirmee': True, **textes(e['type'], hote, hote, e['marche'], e['mult'], True), 'note': e['note'], 'note_en': e['note_en']})
+                      'date_confirmee': True, **textes(e['type'], nom, nom_en, e['marche'], e['mult'], True), 'note': e['note'], 'note_en': e['note_en']})
     return items
 
 
