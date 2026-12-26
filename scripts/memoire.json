@@ -69,13 +69,25 @@
 "src": "bce_presse",
 "titre": "Monetary policy decisions",
 "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
-"date": "2026-12-17T13:15:00+00:00"
+"date": "2026-12-17T13:15:00+00:00",
+"res": {
+"sens": "hausse",
+"bas": 2.75,
+"haut": 2.75,
+"ecart": 0.25
+}
 },
 {
 "src": "boe_news",
 "titre": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
 "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
-"date": "2026-12-17T12:00:00+00:00"
+"date": "2026-12-17T12:00:00+00:00",
+"res": {
+"sens": "stable",
+"bas": 4.0,
+"haut": 4.0,
+"ecart": null
+}
 },
 {
 "src": "boe_news",
@@ -117,7 +129,13 @@
 "src": "fed_politique_monetaire",
 "titre": "Federal Reserve issues FOMC statement",
 "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-"date": "2026-12-09T19:00:00+00:00"
+"date": "2026-12-09T19:00:00+00:00",
+"res": {
+"sens": "hausse",
+"bas": 4,
+"haut": 4.25,
+"ecart": 0.25
+}
 },
 {
 "src": "fed_politique_monetaire",
@@ -195,7 +213,13 @@
 "src": "boe_news",
 "titre": "Bank rate increased to 4% - November 2026 Monetary Policy Summary and Minutes",
 "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
-"date": "2026-11-05T12:00:00+00:00"
+"date": "2026-11-05T12:00:00+00:00",
+"res": {
+"sens": "hausse",
+"bas": 4.0,
+"haut": 4.0,
+"ecart": null
+}
 },
 {
 "src": "bea_news",
@@ -207,6 +231,12 @@
 "src": "fed_politique_monetaire",
 "titre": "Federal Reserve issues FOMC statement",
 "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-"date": "2026-10-28T18:00:00+00:00"
+"date": "2026-10-28T18:00:00+00:00",
+"res": {
+"sens": "stable",
+"bas": 3.75,
+"haut": 4,
+"ecart": null
+}
 }
 ]
