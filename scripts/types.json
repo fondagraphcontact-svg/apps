@@ -84,7 +84,7 @@
   "effect": "PMIs give a quick indication of business activity."
  },
  "central_bank_speech": {
-  "base": 75,
+  "base": 45,
   "quoi": "une prise de parole d'une banque centrale",
   "effet": "Le ton des banquiers centraux peut modifier les attentes sur les taux.",
   "what": "remarks by a central bank official",
