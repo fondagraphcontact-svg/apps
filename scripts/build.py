@@ -10,7 +10,7 @@ from email.utils import parsedate_to_datetime
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, '..', 'fondagraph')
-AGE_MAX, NB_MAX, HORIZON = timedelta(days=45), 90, timedelta(days=150)
+AGE_MAX, NB_MAX, HORIZON = timedelta(days=60), 90, timedelta(days=150)
 UA = 'FondaGraph/1.0 (+https://fondagraphcontact-svg.github.io/apps/fondagraph/; fondagraph.contact@gmail.com)'
 lire = lambda n: json.load(open(os.path.join(ICI, n), encoding='utf-8'))
 TYPES, SOURCES = lire('types.json'), lire('sources.json')
@@ -32,35 +32,39 @@ def charger(url):
 
 # ---------- fil ----------
 # (expression sur le titre anglais, type, titre français, titre anglais)
+NOM = r"^[A-ZÀ-Ž][\w.'’-]+( [A-ZÀ-Ž][\w.'’-]*){1,3}(, [A-ZÀ-Ž][\w.'’ -]+)?: "
 REGLES = [
+    (NOM, 'central_bank_speech', 'Prise de parole', 'Central bank remarks'),
     (r'interview|speech|remarks|statement by (governor|chair)|\bIMFC statement|lecture|keynote', 'central_bank_speech', 'Prise de parole', 'Central bank remarks'),
     (r'issues FOMC statement|monetary policy decisions?$|^bank rate (maintained|increased|reduced|cut)|monetary policy summary', 'rate_decision', 'Décision de taux directeur', 'Interest rate decision'),
     (r'minutes of the (federal open market|monetary policy)|account of the monetary policy meeting|discount rate meetings', 'minutes', 'Compte rendu de réunion', 'Meeting minutes'),
     (r'employment situation|nonfarm payroll|payroll employment', 'nfp', "Rapport sur l'emploi américain", 'US employment report'),
     (r'unemployment rate|\bunemployment\b', 'unemployment', 'Chômage', 'Unemployment'),
     (r'consumer price index|\bCPI\b|\bHICP\b|flash estimate.*inflation|annual inflation', 'cpi', 'Inflation (prix à la consommation)', 'Inflation (consumer prices)'),
-    (r'^(US |real )?GDP\b|gross domestic product', 'gdp', 'Croissance (PIB)', 'Growth (GDP)'),
-    (r'retail (and food services )?sales|retail trade', 'retail_sales', 'Ventes au détail', 'Retail sales'),
+    (r'^personal income and outlays', 'cpi', 'Inflation PCE et revenus des ménages US', 'PCE inflation and US household income'),
+    (r'^(?!.*by (county|state))(US |real )?(GDP\b|gross domestic product)', 'gdp', 'Croissance (PIB)', 'Growth (GDP)'),
+    (r'retail (and food services )?sales|sales for retail', 'retail_sales', 'Ventes au détail', 'Retail sales'),
     (r'industrial production', 'industrial_production', 'Production industrielle', 'Industrial production'),
     (r'(crude|petroleum|oil) .*(inventor|stocks)|weekly petroleum', 'eia_oil_stocks', 'Stocks de pétrole', 'Oil inventories'),
 ]
 BANQUE = {'central_bank_speech', 'rate_decision', 'minutes'}
 # Titres français pour les publications courantes sans type dédié.
 AUTRES = [
-    (r'balance of payments', 'Balance des paiements', 'Balance of payments'),
-    (r'personal income and outlays', 'Revenus et dépenses des ménages US (PCE)', 'US personal income and outlays (PCE)'),
-    (r'trade in goods and services|international trade', 'Commerce extérieur', 'International trade'),
-    (r'housing starts|new residential (construction|sales)', 'Logement US', 'US housing'),
-    (r'construction spending', 'Dépenses de construction', 'Construction spending'),
-    (r'durable goods|manufacturers.? shipments', 'Commandes industrielles', 'Factory orders'),
-    (r'wholesale', 'Commerce de gros', 'Wholesale trade'),
+    (r'^U\.S\. international trade in goods and services|^euro area balance of payments|balance of payments', 'Échanges avec l’étranger', 'Trade and payments with other countries'),
+    (r'new residential construction', 'Mises en chantier US', 'US housing starts'),
+    (r'new (home|residential) sales', 'Ventes de logements neufs US', 'US new home sales'),
+    (r'construction spending', 'Dépenses de construction US', 'US construction spending'),
+    (r'durable goods|manufacturers.? shipments', 'Commandes industrielles US', 'US factory orders'),
     (r'producer price', 'Prix à la production', 'Producer prices'),
-    (r'consumer expectations survey', 'Enquête sur les attentes des consommateurs', 'Consumer expectations survey'),
-    (r'monetary developments', 'Évolutions monétaires', 'Monetary developments'),
-    (r'bank lending survey', 'Enquête sur la distribution du crédit', 'Bank lending survey'),
-    (r'enforcement action', 'Sanction ou mesure de contrôle', 'Enforcement action'),
-    (r'approv(al|es) .*application', 'Autorisation bancaire', 'Bank application approval'),
-    (r'consolidated financial statement', 'Situation financière', 'Financial statement'),
+    (r'economic projections', 'Projections économiques', 'Economic projections'),
+    (r'consumer expectations survey', 'Attentes des consommateurs', 'Consumer expectations'),
+    (r'wage tracker', 'Suivi des salaires', 'Wage tracker'),
+    (r'monetary developments', 'Évolution de la monnaie et du crédit', 'Money and credit developments'),
+    (r'bank lending survey', 'Enquête sur le crédit bancaire', 'Bank lending survey'),
+    (r'financial stability (report|review)|financial policy committee record', 'Stabilité financière', 'Financial stability'),
+    (r'beige book', 'Livre beige', 'Beige Book'),
+    (r'capital (framework|requirement)', 'Règles de capital des banques', 'Bank capital rules'),
+    (r'euro banknotes|digital euro', 'Billets et euro numérique', 'Banknotes and digital euro'),
 ]
 
 
@@ -144,6 +148,15 @@ def fil(maintenant, avant):
         except Exception as e:  # une source en panne ne doit pas arrêter les autres
             print('KO', s['id'], repr(e)[:200])
             ko.append(s['id'])
+    if 'bls_latest' in ko:
+        cal = lire('calendrier.json')
+        for cle, nom, page in (('nfp', 'Employment Situation', 'empsit'), ('cpi', 'Consumer Price Index', 'cpi')):
+            for d in cal[cle]:
+                h = datetime.fromisoformat(d + 'T14:00:00+00:00')
+                if h <= maintenant:
+                    j = date.fromisoformat(d).replace(day=1) - timedelta(days=1)
+                    b = {'src': 'bls_latest', 'titre': f'{nom} – {MONTHS[j.month-1]} {j.year}', 'url': f'https://www.bls.gov/news.release/{page}.nr0.htm#{d}', 'date': h.isoformat(), 'cal': 1}
+                    bruts[b['url'] + b['titre']] = b
     par_id, vus, items, gardes = {s['id']: s for s in SOURCES}, set(), [], []
     for b in sorted(bruts.values(), key=lambda b: b['date'], reverse=True):
         d = datetime.fromisoformat(b['date'])
@@ -152,8 +165,8 @@ def fil(maintenant, avant):
         vus.add(b['url'])
         s = par_id[b['src']]
         t, fr, eng = classer(b['titre'], s)
-        # Eurostat publie des centaines de mises à jour de tableaux : seules celles d'un type suivi sont gardées.
-        if s['id'] == 'eurostat_maj' and t == 'other':
+        # Seules les publications d'un type suivi sont gardées (ni sanctions, ni nominations, ni études locales).
+        if not fr or (s['id'] == 'eurostat_maj' and t == 'other'):
             continue
         court = s['nom'].split(' – ')[0]
         titre = f'{fr} – {court}' if fr else b['titre']
@@ -162,6 +175,7 @@ def fil(maintenant, avant):
         items.append({'id': f"{s['id']}-{hashlib.sha1(b['url'].encode()).hexdigest()[:16]}", 'titre': titre, 'titre_en': titre_en,
                       'titre_original': b['titre'], 'type': t, 'source': s['nom'], 'source_en': s['nom_en'], 'url': b['url'],
                       'date': d.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
+                      **({'a_verifier': 'Date issue du calendrier officiel ; ouvrez la source pour confirmer la publication.'} if b.get('cal') else {}),
                       **textes(t, s['nom'], s['nom_en'], list(s['marches']), max(s['marches'].values()), False, maintenant - d > timedelta(hours=24))})
         if len(items) >= NB_MAX:
             break
@@ -224,8 +238,8 @@ def agenda(aujourd):
         if not d:
             continue
         pib = nom.startswith('Gross')
-        ajoute(d.date().isoformat(), 'Croissance US (PIB)' if pib else 'Revenus et dépenses des ménages US (PCE)', 'US growth (GDP)' if pib else 'US personal income and outlays (PCE)',
-               'gdp' if pib else 'other', US, .9, 'https://www.bea.gov/news/schedule', ny,
+        ajoute(d.date().isoformat(), 'Croissance US (PIB)' if pib else 'Inflation PCE et revenus des ménages US', 'US growth (GDP)' if pib else 'PCE inflation and US household income',
+               'gdp' if pib else 'cpi', US, .9, 'https://www.bea.gov/news/schedule', ny,
                'Date lue sur le calendrier officiel (BEA).' if pib else "Indicateur d'inflation suivi de près par la Fed.",
                'Date read from the official calendar (BEA).' if pib else 'Inflation indicator closely watched by the Fed.')
     # EIA : chaque mercredi à 10:30, sauf exceptions publiées par l'EIA.
