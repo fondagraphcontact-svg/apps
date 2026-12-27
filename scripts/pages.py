@@ -9,7 +9,7 @@ E, F = 'Electro Meca View', 'FondaGraph'
 def page(chemin, titre, app, fond, accent, corps, lang='fr'):
     p = os.path.join(R, chemin)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, 'w', encoding='utf-8').write(f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{titre}, {app}</title><style>
+    open(p, 'w', encoding='utf-8').write(f'''<!doctype html><html lang="{lang}"{' dir="rtl"' if lang == "ar" else ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{titre}, {app}</title><style>
 *{{box-sizing:border-box}}body{{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#18202e;background:#f5f7fa}}header{{background:{fond};color:#fff;padding:44px 20px 36px}}header div,main{{max-width:680px;margin:auto}}header p{{margin:0;font-weight:600;color:{accent}}}h1{{margin:4px 0 0;font-size:32px;line-height:1.2;text-wrap:balance}}main{{padding:12px 20px 60px}}h2{{font-size:20px;margin:32px 0 4px}}p{{margin:8px 0}}a{{color:#1f4fd8}}nav{{margin-top:44px;padding-top:16px;border-top:1px solid #d5dbe6}}</style></head><body><header><div><p>{app}</p><h1>{titre}</h1></div></header><main>{corps}</main></body></html>''')
 
 
@@ -61,5 +61,38 @@ page('fondagraph/privacy.html', 'Privacy', F, *fg, '<p>Last updated: 26 December
     ('Calendar', 'If you add an event to your calendar, your iPhone’s own screen opens and you confirm it yourself. We have no access to your events.'),
     ('If you write to us', 'We use your email address and message only to reply. You can ask us to delete them at any time.'),
     ('Contact', c)) + '<nav><a href="./">Aide</a> · <a href="confidentialite.html">Français</a></nav>', 'en')
+
+# Wa'y : même texte que dans l'appli (recitation-app, lib/strings.dart).
+way = ('#0a2a1e', '#5be0ae')
+edit = {'confidentialite': 'Français', 'privacy': 'English', 'khususiya': 'العربية'}
+
+
+def wnav(ici):
+    return '<nav>' + ' · '.join(f'<a href="{k}.html">{v}</a>' for k, v in edit.items() if k != ici) + '</nav>'
+
+
+page('way/confidentialite.html', 'Confidentialité', 'Wa’y', *way, '<p>Dernière mise à jour : 27 décembre 2026.</p><p>Wa’y est éditée par Mohamed Angar, entrepreneur individuel, France.</p>' + q(
+    ('Pas de compte, pas de pub', 'Wa’y ne te demande ni nom ni adresse, et ne suit personne. Tes progrès, favoris et réglages restent sur ton iPhone.'),
+    ('Ta voix', 'Elle sert seulement à suivre ta récitation. La reconnaissance est faite par Apple, qui peut recevoir le son par Internet. Avec « Sans Internet » dans les réglages, elle reste sur l’iPhone. Wa’y n’enregistre rien.'),
+    ('Ta position', 'Elle sert à calculer les horaires de prière et la qibla, sur l’iPhone. Elle n’est envoyée à personne. Si tu cherches les mosquées autour de toi, elle est transmise à Plans, d’Apple.'),
+    ('Les récitations', 'Elles viennent d’Internet. Le site qui les héberge voit l’adresse de ta connexion, comme pour n’importe quel site.'),
+    ('Le paiement', 'Il passe entièrement par Apple. Wa’y ne voit ni ton nom ni ta carte.'),
+    ('Une question ?', 'Écris-nous, on te répond par mail.<br>' + c)) + wnav('confidentialite'), 'fr')
+
+page('way/privacy.html', 'Privacy', 'Wa’y', *way, '<p>Last updated: 27 December 2026.</p><p>Wa’y is published by Mohamed Angar, sole trader, France.</p>' + q(
+    ('No account, no ads', 'Wa’y never asks for your name or address and tracks no one. Your progress, favourites and settings stay on your iPhone.'),
+    ('Your voice', 'It is only used to follow your recitation. Apple does the recognition and may receive the sound over the Internet. With “Offline” in Settings, it stays on the iPhone. Wa’y records nothing.'),
+    ('Your location', 'It is used to work out prayer times and the qibla, on the iPhone. It is sent to no one. If you look for mosques around you, it is passed to Apple Maps.'),
+    ('The recitations', 'They come from the Internet. The site that hosts them sees the address of your connection, as any website does.'),
+    ('Payment', 'It goes entirely through Apple. Wa’y sees neither your name nor your card.'),
+    ('A question?', 'Write to us and we will reply by email.<br>' + c)) + wnav('privacy'), 'en')
+
+page('way/khususiya.html', 'الخصوصية', 'وعي', *way, '<p>آخر تحديث: 27 ديسمبر 2026.</p><p>ينشر تطبيق وعي محمد أنغار (Mohamed Angar)، فرنسا.</p>' + q(
+    ('بلا حساب وبلا إعلانات', 'لا يطلب وعي اسمك ولا عنوانك ولا يتتبع أحدًا. يبقى تقدّمك ومفضلاتك وإعداداتك على الآيفون.'),
+    ('صوتك', 'يُستخدم لمتابعة تلاوتك فقط. تتولى Apple التعرف على الصوت وقد يصلها عبر الإنترنت. وعند اختيار «دون إنترنت» في الإعدادات يبقى على الآيفون. لا يسجّل وعي شيئًا.'),
+    ('موقعك', 'يُستخدم لحساب مواقيت الصلاة والقبلة على الآيفون، ولا يُرسل إلى أحد. وإن بحثت عن المساجد القريبة فإنه يُمرَّر إلى خرائط Apple.'),
+    ('التلاوات', 'تأتي من الإنترنت. ويرى الموقع المستضيف عنوان اتصالك كأي موقع آخر.'),
+    ('الدفع', 'يتم كله عبر Apple. لا يرى وعي اسمك ولا بطاقتك.'),
+    ('هل لديك سؤال؟', 'راسلنا وسنجيبك بالبريد.<br>' + c)) + wnav('khususiya'), 'ar')
 
 page('index.html', 'Nos applications', 'Mohamed Angar', *fg, '<h2><a href="fondagraph/">FondaGraph</a></h2><p>Les annonces économiques officielles, expliquées simplement.</p><h2><a href="emv/">Electro Meca View</a></h2><p>Comprendre et suivre sa voiture ou sa moto.</p>')
