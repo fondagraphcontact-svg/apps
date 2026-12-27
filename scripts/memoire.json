@@ -226,17 +226,5 @@
 "titre": "Personal Income and Outlays, September 2026",
 "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026",
 "date": "2026-10-29T12:30:00+00:00"
-},
-{
-"src": "fed_politique_monetaire",
-"titre": "Federal Reserve issues FOMC statement",
-"url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-"date": "2026-10-28T18:00:00+00:00",
-"res": {
-"sens": "stable",
-"bas": 3.75,
-"haut": 4,
-"ecart": null
-}
 }
 ]
