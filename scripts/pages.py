@@ -87,7 +87,7 @@ page('way/privacy.html', 'Privacy', 'Wa’y', *way, '<p>Last updated: 27 Decembe
     ('Payment', 'It goes entirely through Apple. Wa’y sees neither your name nor your card.'),
     ('A question?', 'Write to us and we will reply by email.<br>' + c)) + wnav('privacy'), 'en')
 
-page('way/khususiya.html', 'الخصوصية', 'وعي', *way, '<p>آخر تحديث: 27 ديسمبر 2026.</p><p>ينشر تطبيق وعي محمد أنغار (Mohamed Angar)، فرنسا.</p>' + q(
+page('way/khususiya.html', 'الخصوصية', 'وعي', *way, '<p>آخر تحديث: 27 ديسمبر 2026.</p><p>ينشر تطبيق وعي محمد عنقر (Mohamed Angar)، فرنسا.</p>' + q(
     ('بلا حساب وبلا إعلانات', 'لا يطلب وعي اسمك ولا عنوانك ولا يتتبع أحدًا. يبقى تقدّمك ومفضلاتك وإعداداتك على الآيفون.'),
     ('صوتك', 'يُستخدم لمتابعة تلاوتك فقط. تتولى Apple التعرف على الصوت وقد يصلها عبر الإنترنت. وعند اختيار «دون إنترنت» في الإعدادات يبقى على الآيفون. لا يسجّل وعي شيئًا.'),
     ('موقعك', 'يُستخدم لحساب مواقيت الصلاة والقبلة على الآيفون، ولا يُرسل إلى أحد. وإن بحثت عن المساجد القريبة فإنه يُمرَّر إلى خرائط Apple.'),
